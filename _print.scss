@@ -1,0 +1,112 @@
+@use "variables" as *;
+
+// ==========================================================
+// Print styles: the CV page prints cleanly on white paper
+// (File > Print > Save as PDF)
+// ==========================================================
+
+@media print {
+  body {
+    background: #fff !important;
+    color: #1a1a1a !important;
+    font-size: 11pt;
+  }
+
+  .site-nav,
+  .site-footer,
+  .skip-link,
+  .cv-print-hint,
+  .page-header .btn {
+    display: none !important;
+  }
+
+  @page {
+    margin: 12mm;
+  }
+
+  .container {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  h1, h2, h3,
+  .skill-name,
+  .lang-list li span:first-child {
+    color: #2a1a0f !important;
+  }
+
+  .metal-text,
+  .timeline h3,
+  .cv-sidebar h2,
+  .cv-section h2,
+  strong {
+    color: #3b2414 !important;
+    background: none !important;
+    -webkit-text-fill-color: #3b2414 !important;
+  }
+
+  .page-header {
+    padding: 0 0 0.6rem;
+    border: 0;
+
+    p {
+      display: none;
+    }
+
+    h1 {
+      font-size: 22pt;
+    }
+  }
+
+  .cv-layout {
+    grid-template-columns: 200px 1fr !important;
+    align-items: start;
+    gap: 1.5rem !important;
+    padding: 0;
+  }
+
+  .cv-sidebar,
+  .skill-panel {
+    position: static !important;
+    background: #f7f1ea !important;
+    border: 1px solid #d8c3ad !important;
+  }
+
+  .cv-main {
+    gap: 1.2rem;
+  }
+
+  .cv-skills-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 0.6rem;
+  }
+
+  .skill-panel {
+    padding: 0.8rem !important;
+  }
+
+  .cv-sidebar {
+    padding: 1rem !important;
+  }
+
+  .timeline > li {
+    padding-bottom: 1rem;
+  }
+
+  .timeline > li,
+  .skill-panel {
+    break-inside: avoid;
+  }
+
+  a {
+    color: #1a1a1a !important;
+  }
+
+  p,
+  li,
+  .timeline p,
+  .cv-info li,
+  .lang-list li {
+    color: #333 !important;
+  }
+}

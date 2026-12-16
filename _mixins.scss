@@ -1,0 +1,40 @@
+@use "sass:map";
+@use "variables" as *;
+
+// Media query from a breakpoint up
+@mixin up($size) {
+  @media (min-width: map.get($breakpoints, $size)) {
+    @content;
+  }
+}
+
+// Media query below a breakpoint
+@mixin down($size) {
+  @media (max-width: (map.get($breakpoints, $size) - 0.02px)) {
+    @content;
+  }
+}
+
+// Text filled with the metallic gradient
+@mixin metal-text {
+  background: $metal-text-gradient;
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+// Thin metallic border made with a gradient (works with rounded corners)
+@mixin metal-border($width: 1px, $bg: $surface) {
+  border: $width solid transparent;
+  background:
+    linear-gradient($bg, $bg) padding-box,
+    $metal-gradient border-box;
+}
+
+// Dark card
+@mixin card {
+  background: linear-gradient(160deg, rgba($surface-2, 0.95), rgba($ink, 0.95));
+  border: 1px solid $line;
+  border-radius: $radius;
+}

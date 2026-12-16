@@ -1,0 +1,65 @@
+// ==========================================================
+// Variables: colours, fonts, spacing
+// Palette: metallic brown (bronze) mixed with black
+// ==========================================================
+
+// Blacks and dark browns
+$black: #0c0907;
+$ink: #120d0a;
+$surface: #1a1310;
+$surface-2: #221913;
+$line: rgba(214, 160, 110, 0.18);
+
+// Metallic browns
+$bronze-deep: #5e3d26;
+$bronze-dark: #7a5234;
+$bronze: #b07a4c;
+$bronze-light: #d9a77a;
+$champagne: #f3d2a8;
+
+// Text
+$text: #efe6dc;
+$muted: #b3a597;
+
+// Status
+$success: #8fbf7f;
+$warning: #e2b066;
+
+// Metallic gradient reused for text, borders and buttons
+$metal-gradient: linear-gradient(
+  120deg,
+  $bronze-deep 0%,
+  $bronze 22%,
+  $champagne 45%,
+  $bronze-light 55%,
+  $bronze-dark 78%,
+  $bronze-deep 100%
+);
+
+// Brighter version used on text, so it stays readable on black
+$metal-text-gradient: linear-gradient(
+  120deg,
+  $bronze 0%,
+  $bronze-light 25%,
+  $champagne 50%,
+  $bronze-light 75%,
+  $bronze 100%
+);
+
+// Fonts
+$font-display: "Fraunces", Georgia, "Times New Roman", serif;
+$font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+// Layout
+$radius: 18px;
+$radius-sm: 10px;
+$section-space: clamp(4rem, 9vw, 7.5rem);
+$nav-height: 76px;
+
+// Breakpoints (same as Bootstrap 5)
+$breakpoints: (
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+);

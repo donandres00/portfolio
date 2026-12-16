@@ -1,0 +1,218 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+// ==========================================================
+// CV page: two-column layout made with CSS Grid
+// ==========================================================
+
+.cv-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  padding: 3rem 0 $section-space;
+
+  @include up(lg) {
+    grid-template-columns: 320px 1fr;
+    align-items: start;
+    gap: 3rem;
+  }
+}
+
+.cv-sidebar {
+  @include card;
+  padding: 2rem;
+
+  @include up(lg) {
+    position: sticky;
+    top: $nav-height + 24px;
+  }
+
+  .cv-photo {
+    width: 140px;
+    height: 140px;
+    margin-bottom: 1.2rem;
+    border-radius: 50%;
+    overflow: hidden;
+    @include metal-border(3px, $ink);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      border-radius: 50%;
+    }
+  }
+
+  h2 {
+    margin-bottom: 0.2rem;
+    font-size: 1.6rem;
+  }
+
+  .cv-role {
+    color: $bronze-light;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+}
+
+.cv-block {
+  margin-top: 1.8rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid $line;
+
+  h3 {
+    margin-bottom: 1rem;
+    color: $bronze-light;
+    font-family: $font-body;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+}
+
+.cv-info {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+
+  li {
+    display: flex;
+    gap: 0.6rem;
+    padding: 0.3rem 0;
+    color: $muted;
+  }
+
+  span:first-child {
+    color: $bronze-light;
+  }
+
+  a {
+    color: $text;
+    overflow-wrap: anywhere;
+
+    &:hover {
+      color: $champagne;
+    }
+  }
+}
+
+.cv-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.cv-section {
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    font-size: 1.8rem;
+
+    // decorative line after the title (Flexbox)
+    &::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, $bronze, transparent);
+    }
+  }
+
+  > p {
+    color: $muted;
+    font-size: 1.05rem;
+  }
+}
+
+// Vertical timeline
+.timeline {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 1.8rem;
+  list-style: none;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    left: 5px;
+    width: 2px;
+    background: linear-gradient(180deg, $champagne, $bronze-deep);
+  }
+
+  > li {
+    position: relative;
+    padding-bottom: 2rem;
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0.45rem;
+      left: calc(-1.8rem + 0px);
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: $black;
+      border: 2px solid $champagne;
+    }
+  }
+
+  .when {
+    display: inline-block;
+    margin-bottom: 0.4rem;
+    padding: 0.15rem 0.7rem;
+    border-radius: 999px;
+    background: rgba($bronze, 0.15);
+    color: $bronze-light;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  h3 {
+    margin-bottom: 0.15rem;
+    font-size: 1.25rem;
+  }
+
+  .where {
+    margin-bottom: 0.5rem;
+    color: $champagne;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  p,
+  li li {
+    color: $muted;
+  }
+
+  ul {
+    margin: 0.5rem 0 0;
+    padding-left: 1.1rem;
+  }
+}
+
+.cv-skills-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+
+  @include up(md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.cv-print-hint {
+  color: $muted;
+  font-size: 0.9rem;
+}

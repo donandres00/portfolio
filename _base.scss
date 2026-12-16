@@ -1,0 +1,105 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+// ==========================================================
+// Base: overrides of Bootstrap variables and global styles
+// ==========================================================
+
+:root {
+  --bs-body-bg: #{$black};
+  --bs-body-color: #{$text};
+  --bs-body-font-family: #{$font-body};
+  --bs-link-color: #{$bronze-light};
+  --bs-link-color-rgb: 217, 167, 122;
+  --bs-link-hover-color: #{$champagne};
+  --bs-link-hover-color-rgb: 243, 210, 168;
+  --bs-border-color: #{$line};
+  --bs-secondary-color: #{$muted};
+  --bs-emphasis-color: #{$text};
+  --bs-heading-color: #{$text};
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: $nav-height + 16px;
+}
+
+body {
+  background-color: $black;
+  // subtle warm glow in the background
+  background-image:
+    radial-gradient(60rem 40rem at 85% -10%, rgba($bronze, 0.16), transparent 60%),
+    radial-gradient(50rem 30rem at -10% 40%, rgba($bronze-deep, 0.18), transparent 60%);
+  background-attachment: fixed;
+  color: $text;
+  font-family: $font-body;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: $font-display;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+::selection {
+  background: $bronze;
+  color: $black;
+}
+
+a {
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+strong {
+  color: $champagne;
+  font-weight: 600;
+}
+
+.metal-text {
+  @include metal-text;
+}
+
+// Link to skip directly to the content (accessibility)
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 2000;
+  padding: 0.6rem 1rem;
+  border-radius: $radius-sm;
+  background: $champagne;
+  color: $black;
+  font-weight: 700;
+
+  &:focus {
+    top: 1rem;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid $champagne;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

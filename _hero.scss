@@ -1,0 +1,191 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+// ==========================================================
+// Hero (home page) and page headers (CV, contact)
+// ==========================================================
+
+.hero {
+  padding: clamp(3rem, 8vw, 6.5rem) 0 clamp(3rem, 7vw, 5.5rem);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+  padding: 0.4rem 1rem;
+  border: 1px solid $line;
+  border-radius: 999px;
+  background: rgba($surface-2, 0.6);
+  color: $bronze-light;
+  font-size: 0.85rem;
+  font-weight: 600;
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: $success;
+    box-shadow: 0 0 0 0 rgba($success, 0.6);
+    animation: pulse 2.2s infinite;
+  }
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba($success, 0.6); }
+  70% { box-shadow: 0 0 0 10px rgba($success, 0); }
+  100% { box-shadow: 0 0 0 0 rgba($success, 0); }
+}
+
+.hero-title {
+  margin-bottom: 1.4rem;
+  font-size: clamp(2.5rem, 6vw, 4.4rem);
+  font-weight: 700;
+
+  .metal-text {
+    animation: shine 6s linear infinite;
+  }
+}
+
+@keyframes shine {
+  to { background-position: 200% center; }
+}
+
+.hero-role {
+  display: block;
+  margin-top: 0.8rem;
+  color: $muted;
+  font-family: $font-body;
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hero-lead {
+  max-width: 36rem;
+  margin-bottom: 2rem;
+  color: $muted;
+  font-size: 1.1rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+// Numbers under the hero (Flexbox)
+.hero-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+  margin: 2.8rem 0 0;
+  padding: 1.6rem 0 0;
+  border-top: 1px solid $line;
+  list-style: none;
+
+  li {
+    display: flex;
+    flex-direction: column;
+  }
+
+  strong {
+    @include metal-text;
+    font-family: $font-display;
+    font-size: 2.1rem;
+    line-height: 1;
+  }
+
+  span {
+    margin-top: 0.4rem;
+    color: $muted;
+    font-size: 0.85rem;
+  }
+}
+
+// Photo with metallic frame
+.hero-photo {
+  position: relative;
+  max-width: 420px;
+  margin: 0 auto;
+  padding-right: 0.8rem;
+
+  @include up(md) {
+    padding-right: 0;
+  }
+
+  &::before {
+    // offset bronze frame behind the photo
+    content: "";
+    position: absolute;
+    inset: 1rem -0.8rem -1rem 0.8rem;
+
+    @include up(md) {
+      inset: 1.4rem -1.4rem -1.4rem 1.4rem;
+    }
+    border-radius: 28px;
+    background: $metal-gradient;
+    opacity: 0.3;
+    z-index: 0;
+  }
+
+  .photo-frame {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    border-radius: 28px;
+    @include metal-border(3px, $ink);
+    box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.9);
+
+    img {
+      display: block;
+      width: 100%;
+      border-radius: 25px;
+      filter: saturate(0.9) contrast(1.05);
+    }
+  }
+
+  figcaption {
+    position: absolute;
+    z-index: 2;
+    left: 0.8rem;
+    bottom: 1.6rem;
+
+    @include up(xl) {
+      left: -0.8rem;
+    }
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .badge-metal {
+    padding: 0.45rem 0.9rem;
+    border: 1px solid $line;
+    border-radius: 999px;
+    background: rgba($black, 0.85);
+    backdrop-filter: blur(6px);
+    color: $champagne;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+}
+
+// Header of inner pages
+.page-header {
+  padding: clamp(3rem, 7vw, 5rem) 0 clamp(2rem, 4vw, 3rem);
+  border-bottom: 1px solid $line;
+
+  h1 {
+    font-size: clamp(2.3rem, 5vw, 3.6rem);
+  }
+
+  p {
+    max-width: 40rem;
+    color: $muted;
+    font-size: 1.1rem;
+  }
+}

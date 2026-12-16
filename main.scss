@@ -1,0 +1,15 @@
+// ==========================================================
+// Andrea Arato · Personal portfolio
+// Main Sass file: it imports all the partials and is compiled to ../css/style.css
+// Bootstrap 5 is loaded from a CDN before this file; these styles customise it.
+// ==========================================================
+
+@use "base";
+@use "buttons";
+@use "navbar";
+@use "hero";
+@use "sections";
+@use "cv";
+@use "contact";
+@use "footer";
+@use "print";

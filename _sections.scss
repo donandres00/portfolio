@@ -1,0 +1,368 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+// ==========================================================
+// Home page sections
+// ==========================================================
+
+.section {
+  padding: $section-space 0;
+}
+
+.section-alt {
+  background: linear-gradient(180deg, rgba($surface, 0.65), rgba($ink, 0.4));
+  border-top: 1px solid $line;
+  border-bottom: 1px solid $line;
+}
+
+.section-kicker {
+  margin-bottom: 0.8rem;
+  color: $bronze-light;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.section-head {
+  max-width: 44rem;
+  margin-bottom: 3rem;
+
+  h2 {
+    font-size: clamp(2rem, 4.2vw, 3rem);
+  }
+
+  .section-intro {
+    margin-top: 1rem;
+    color: $muted;
+    font-size: 1.08rem;
+  }
+}
+
+.lead-text {
+  color: $muted;
+  font-size: 1.05rem;
+
+  p + p {
+    margin-top: 1.1rem;
+  }
+}
+
+// ---------- Strength cards (CSS Grid) ----------
+.strengths {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include up(sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.strength-card {
+  @include card;
+  padding: 1.6rem;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: rgba($bronze-light, 0.5);
+  }
+
+  .icon {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 1rem;
+    border-radius: 12px;
+    background: rgba($bronze, 0.14);
+    color: $bronze-light;
+    font-size: 1.2rem;
+  }
+
+  h3 {
+    margin-bottom: 0.4rem;
+    font-size: 1.25rem;
+  }
+
+  p {
+    margin: 0;
+    color: $muted;
+    font-size: 0.95rem;
+  }
+}
+
+// ---------- Skills preview ----------
+.skill-panel {
+  @include card;
+  height: 100%;
+  padding: 1.8rem;
+
+  h3 {
+    margin-bottom: 1.3rem;
+    font-size: 1.3rem;
+  }
+}
+
+.skill-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li + li {
+    margin-top: 1.1rem;
+  }
+
+  .skill-name {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.45rem;
+    font-weight: 600;
+
+    small {
+      color: $muted;
+      font-weight: 500;
+    }
+  }
+}
+
+// Bar showing the level. The width is set in the HTML with --level
+.meter {
+  display: block;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba($text, 0.08);
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    display: block;
+    width: var(--level, 50%);
+    height: 100%;
+    border-radius: inherit;
+    background: $metal-gradient;
+  }
+}
+
+.lang-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.7rem 0;
+    border-bottom: 1px dashed $line;
+    font-weight: 600;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+
+  .level {
+    color: $bronze-light;
+    font-size: 0.9rem;
+  }
+}
+
+// ---------- Work / projects (CSS Grid) ----------
+.work-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+
+  @include up(md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include up(lg) {
+    grid-template-columns: repeat(3, 1fr);
+
+    .work-card.featured {
+      grid-column: span 3;
+      grid-template-columns: 1fr 1.2fr;
+    }
+  }
+}
+
+.work-card {
+  @include card;
+  display: grid;
+  overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: rgba($bronze-light, 0.5);
+  }
+
+  &.featured {
+    @include metal-border(1px, $surface);
+
+    @include up(md) {
+      grid-column: span 2;
+    }
+  }
+
+  &.coming-soon {
+    background: transparent;
+    border-style: dashed;
+  }
+
+  h3 {
+    margin-bottom: 0.6rem;
+    font-size: 1.35rem;
+  }
+
+  p {
+    color: $muted;
+  }
+}
+
+.work-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.8rem;
+
+  .tag-list {
+    margin: 0.4rem 0 1.4rem;
+  }
+}
+
+// Fake "code editor" drawn with CSS only
+.work-visual {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.8rem;
+  min-height: 220px;
+  padding: 2.2rem;
+  background:
+    radial-gradient(circle at 20% 20%, rgba($bronze, 0.35), transparent 55%),
+    linear-gradient(145deg, $surface-2, $black);
+  border-right: 1px solid $line;
+
+  .window-dots {
+    display: flex;
+    gap: 0.45rem;
+    margin-bottom: 0.6rem;
+
+    span {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: rgba($bronze-light, 0.45);
+    }
+  }
+
+  .code-line {
+    display: block;
+    height: 9px;
+    border-radius: 999px;
+    background: $metal-gradient;
+    opacity: 0.75;
+
+    &.indent { margin-left: 1.5rem; }
+    &.indent-2 { margin-left: 3rem; }
+    &.w30 { width: 30%; }
+    &.w45 { width: 45%; }
+    &.w60 { width: 60%; }
+    &.w70 { width: 70%; }
+    &.w85 { width: 85%; }
+  }
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.9rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+
+  &::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  &.live { color: $success; }
+  &.progress-status { color: $warning; }
+  &.soon { color: $muted; }
+}
+
+// ---------- Beyond code ----------
+.beyond-item {
+  position: relative;
+  height: 100%;
+  padding: 2rem 1.8rem;
+  border-left: 2px solid transparent;
+  border-image: $metal-gradient 1;
+  background: linear-gradient(90deg, rgba($bronze, 0.08), transparent);
+
+  .num {
+    @include metal-text;
+    display: block;
+    margin-bottom: 0.6rem;
+    font-family: $font-display;
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  h3 {
+    font-size: 1.4rem;
+  }
+
+  p {
+    margin: 0;
+    color: $muted;
+  }
+}
+
+// ---------- Call to action band ----------
+.cta-band {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(2.5rem, 6vw, 4rem);
+  border-radius: 28px;
+  @include metal-border(1.5px, $surface);
+  text-align: center;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(40rem 20rem at 50% 0%, rgba($bronze, 0.25), transparent 70%);
+    pointer-events: none;
+  }
+
+  > * {
+    position: relative;
+  }
+
+  h2 {
+    font-size: clamp(1.9rem, 4vw, 2.8rem);
+  }
+
+  p {
+    max-width: 38rem;
+    margin: 1rem auto 2rem;
+    color: $muted;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+}

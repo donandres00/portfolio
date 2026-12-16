@@ -1,0 +1,83 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+// ==========================================================
+// Buttons, links and tags
+// ==========================================================
+
+.btn {
+  --bs-btn-padding-x: 1.6rem;
+  --bs-btn-padding-y: 0.8rem;
+  --bs-btn-font-weight: 700;
+  --bs-btn-border-radius: 999px;
+  letter-spacing: 0.02em;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-position 0.5s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.btn-metal {
+  background: $metal-gradient;
+  background-size: 200% auto;
+  border: 0;
+  color: $black;
+  box-shadow: 0 10px 30px -12px rgba($bronze, 0.8);
+
+  &:hover,
+  &:focus-visible {
+    background-position: right center;
+    color: $black;
+    box-shadow: 0 14px 36px -12px rgba($champagne, 0.6);
+  }
+}
+
+.btn-outline-metal {
+  @include metal-border(1px, $black);
+  color: $champagne;
+
+  &:hover,
+  &:focus-visible {
+    background:
+      linear-gradient($surface-2, $surface-2) padding-box,
+      $metal-gradient border-box;
+    color: $champagne;
+  }
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  color: $bronze-light;
+
+  span {
+    transition: transform 0.2s ease;
+  }
+
+  &:hover span {
+    transform: translateX(4px);
+  }
+}
+
+// Little tags (skills, technologies)
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  li {
+    padding: 0.35rem 0.85rem;
+    border: 1px solid $line;
+    border-radius: 999px;
+    background: rgba($bronze, 0.08);
+    color: $text;
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+}
